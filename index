@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yamile Pérez Jaramillo | Entrenadora Personal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa-fuerte:#ff2d78;
+    --rosa-medio:#ff7eb3;
+    --rosa-claro:#ffe1ec;
+    --rosa-pastel:#ffc9de;
+    --negro:#2b2b2b;
+    --blanco:#fffafc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--blanco);
+    color:var(--negro);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.logo{
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:2px;
+  }
+
+  /* HEADER */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 6%;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(8px);
+    z-index:100;
+    border-bottom:1px solid var(--rosa-pastel);
+  }
+  .logo{font-size:28px;color:var(--rosa-fuerte);}
+  .logo span{color:var(--negro);}
+  nav a{
+    margin-left:25px;
+    text-decoration:none;
+    color:var(--negro);
+    font-weight:600;
+    font-size:14px;
+    transition:.3s;
+  }
+  nav a:hover{color:var(--rosa-fuerte);}
+
+  /* HERO */
+  .hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
+    background:linear-gradient(135deg,var(--rosa-claro) 0%, #fff 60%);
+    position:relative;
+  }
+  .hero-text{max-width:520px;}
+  .hero-text .eyebrow{
+    color:var(--rosa-fuerte);
+    font-weight:700;
+    letter-spacing:4px;
+    font-size:13px;
+    text-transform:uppercase;
+  }
+  .hero-text h1{
+    font-size:72px;
+    line-height:1.05;
+    margin:14px 0;
+    color:var(--negro);
+  }
+  .hero-text h1 em{
+    font-style:normal;
+    color:var(--rosa-fuerte);
+  }
+  .hero-text p{
+    font-size:16px;
+    color:#555;
+    margin-bottom:28px;
+    line-height:1.6;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--rosa-fuerte);
+    color:#fff;
+    padding:14px 32px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(255,45,120,.35);
+  }
+  .btn:hover{
+    background:var(--negro);
+    transform:translateY(-3px);
+  }
+  .btn.outline{
+    background:transparent;
+    border:2px solid var(--rosa-fuerte);
+    color:var(--rosa-fuerte);
+    margin-left:12px;
+    box-shadow:none;
+  }
+  .btn.outline:hover{
+    background:var(--rosa-fuerte);
+    color:#fff;
+  }
+  .hero-img{
+    width:420px;
+    height:520px;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 30px 60px rgba(255,45,120,.25);
+    position:relative;
+    flex-shrink:0;
+  }
+  .hero-img img{width:100%;height:100%;object-fit:cover;}
+  .badge{
+    position:absolute;
+    bottom:-25px;
+    left:-30px;
+    background:var(--rosa-fuerte);
+    color:#fff;
+    padding:18px 22px;
+    border-radius:18px;
+    font-family:'Bebas Neue';
+    text-align:center;
+    box-shadow:0 10px 25px rgba(255,45,120,.4);
+  }
+  .badge .num{font-size:34px;display:block;line-height:1;}
+  .badge .lbl{font-size:12px;letter-spacing:2px;}
+
+  /* SECTIONS GENERAL */
+  section{padding:100px 6%;}
+  .section-title{
+    text-align:center;
+    margin-bottom:60px;
+  }
+  .section-title .eyebrow{
+    color:var(--rosa-fuerte);
+    font-weight:700;
+    letter-spacing:4px;
+    font-size:13px;
+    text-transform:uppercase;
+  }
+  .section-title h2{
+    font-size:46px;
+    margin-top:10px;
+  }
+
+  /* ABOUT */
+  .about{
+    background:var(--rosa-claro);
+    display:flex;
+    align-items:center;
+    gap:60px;
+  }
+  .about-img{
+    flex:1;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(255,45,120,.2);
+  }
+  .about-img img{width:100%;display:block;}
+  .about-text{flex:1;}
+  .about-text p{margin-bottom:18px;color:#444;line-height:1.7;}
+  .stats{
+    display:flex;
+    gap:30px;
+    margin-top:30px;
+  }
+  .stat{
+    background:#fff;
+    padding:20px 25px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(255,45,120,.12);
+    flex:1;
+    text-align:center;
+  }
+  .stat .num{font-family:'Bebas Neue';font-size:36px;color:var(--rosa-fuerte);}
+  .stat .lbl{font-size:12px;color:#777;letter-spacing:1px;text-transform:uppercase;}
+
+  /* SERVICES */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+  }
+  .service-card{
+    background:#fff;
+    border:2px solid var(--rosa-claro);
+    border-radius:22px;
+    padding:35px 28px;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+  }
+  .service-card:hover{
+    border-color:var(--rosa-fuerte);
+    transform:translateY(-8px);
+    box-shadow:0 18px 35px rgba(255,45,120,.18);
+  }
+  .service-card .icon{
+    font-size:34px;
+    margin-bottom:18px;
+    display:inline-block;
+    background:var(--rosa-pastel);
+    width:64px;height:64px;
+    border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .service-card h3{font-size:22px;margin-bottom:12px;letter-spacing:1px;}
+  .service-card p{color:#666;font-size:14px;line-height:1.6;}
+
+  /* GALLERY */
+  .gallery{background:var(--negro);color:#fff;}
+  .gallery .section-title h2{color:#fff;}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:220px 220px;
+    gap:18px;
+  }
+  .gallery-grid .g1{grid-column:span 2;grid-row:span 2;}
+  .gallery-grid img{
+    width:100%;height:100%;object-fit:cover;border-radius:18px;
+    filter:grayscale(20%);
+    transition:.4s;
+  }
+  .gallery-grid div:hover img{
+    filter:grayscale(0%);
+    transform:scale(1.03);
+  }
+  .gallery-grid div{border-radius:18px;overflow:hidden;}
+
+  /* SCHEDULE */
+  .schedule{
+    background:linear-gradient(135deg,var(--rosa-fuerte),#ff5fa2);
+    color:#fff;
+    text-align:center;
+  }
+  .schedule .section-title .eyebrow{color:#ffd6e7;}
+  .schedule .section-title h2{color:#fff;}
+  .schedule-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  .schedule-card{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:20px;
+    padding:30px 20px;
+    backdrop-filter:blur(4px);
+  }
+  .schedule-card h3{font-size:24px;margin-bottom:8px;}
+  .schedule-card .time{font-family:'Bebas Neue';font-size:30px;margin:10px 0;}
+  .schedule-card p{font-size:13px;opacity:.9;}
+  .note{
+    margin-top:40px;
+    font-size:14px;
+    background:rgba(255,255,255,.15);
+    display:inline-block;
+    padding:14px 28px;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,.4);
+  }
+
+  /* CONTACT / SOCIAL */
+  .contact{
+    text-align:center;
+    background:var(--rosa-claro);
+  }
+  .social-row{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin-top:40px;
+    flex-wrap:wrap;
+  }
+  .social-card{
+    background:#fff;
+    border-radius:22px;
+    padding:35px 45px;
+    text-decoration:none;
+    color:var(--negro);
+    box-shadow:0 12px 30px rgba(255,45,120,.15);
+    transition:.3s;
+    min-width:220px;
+  }
+  .social-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(255,45,120,.3);
+  }
+  .social-card .icon{font-size:38px;margin-bottom:14px;}
+  .social-card h3{font-size:20px;margin-bottom:6px;}
+  .social-card p{font-size:13px;color:#888;}
+  .social-card.wpp .icon{color:#25D366;}
+  .social-card.ig .icon{color:var(--rosa-fuerte);}
+
+  footer{
+    text-align:center;
+    padding:30px;
+    background:var(--negro);
+    color:#bbb;
+    font-size:13px;
+  }
+  footer span{color:var(--rosa-medio);}
+
+  @media(max-width:900px){
+    .hero{flex-direction:column;text-align:center;padding-top:120px;height:auto;gap:50px;}
+    .hero-text{max-width:100%;}
+    .hero-text h1{font-size:48px;}
+    .hero-img{width:300px;height:380px;}
+    .about{flex-direction:column;}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px;}
+    .gallery-grid .g1{grid-column:span 2;grid-row:span 1;}
+    nav a{margin-left:14px;font-size:12px;}
+    .stats{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">YAMI<span>FIT</span></div>
+  <nav>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#galeria">Galería</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">Entrenamiento personalizado</div>
+    <h1>Transforma tu<br>cuerpo con <em>YAMI</em></h1>
+    <p>Soy Yamile Pérez Jaramillo, entrenadora deportiva con 5 años de experiencia en fitness. Me especializo en planes de entrenamiento 100% personalizados, adaptados a tu cuerpo, tus objetivos y tu ritmo de vida.</p>
+    <a href="https://wa.me/573002438481" class="btn">Agenda tu sesión</a>
+    <a href="#servicios" class="btn outline">Ver servicios</a>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" alt="Entrenadora personal">
+    <div class="badge"><span class="num">5+</span><span class="lbl">años de<br>experiencia</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre-mi">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Acondicionamiento físico">
+  </div>
+  <div class="about-text">
+    <div class="eyebrow">Sobre mí</div>
+    <h2>Pasión por el movimiento, ciencia del acondicionamiento físico</h2>
+    <p>Durante los últimos 5 años he acompañado a decenas de personas a mejorar su fuerza, resistencia, movilidad y composición corporal a través de programas de acondicionamiento físico diseñados a la medida de cada cuerpo.</p>
+    <p>No creo en las rutinas genéricas: cada plan parte de una valoración inicial, objetivos claros y seguimiento constante para asegurar resultados reales y sostenibles.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">5</div><div class="lbl">Años de experiencia</div></div>
+      <div class="stat"><div class="num">100%</div><div class="lbl">Planes personalizados</div></div>
+      <div class="stat"><div class="num">+50</div><div class="lbl">Clientes activos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-title">
+    <div class="eyebrow">Lo que ofrezco</div>
+    <h2>Servicios de entrenamiento</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon">💪</div>
+      <h3>Plan personalizado</h3>
+      <p>Programa de acondicionamiento físico diseñado según tu nivel, objetivos (pérdida de grasa, tonificación, fuerza) y disponibilidad de tiempo.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🏋️‍♀️</div>
+      <h3>Entrenamiento por hora</h3>
+      <p>Sesiones individuales 1 a 1, enfocadas 100% en tu técnica, progresión de cargas y corrección postural en tiempo real.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">👥</div>
+      <h3>Entrenamientos grupales</h3>
+      <p>Clases dinámicas en grupo, ideales para mantener la motivación, generar comunidad y trabajar resistencia cardiovascular y fuerza.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">📋</div>
+      <h3>Valoración física inicial</h3>
+      <p>Evaluación de composición corporal, movilidad y postura para construir un punto de partida claro y medir tu progreso real.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🔥</div>
+      <h3>Acondicionamiento metabólico</h3>
+      <p>Rutinas de alta intensidad enfocadas en quema de grasa, resistencia y mejora de la capacidad cardiovascular.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">📱</div>
+      <h3>Seguimiento continuo</h3>
+      <p>Ajustes de plan, control de progreso y acompañamiento constante a través de WhatsApp para que nunca estés sola en el proceso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="gallery" id="galeria">
+  <div class="section-title">
+    <div class="eyebrow">En acción</div>
+    <h2>Galería de entrenamientos</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g1"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Entrenamiento personalizado"></div>
+    <div><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=80" alt="Entrenamiento de fuerza"></div>
+    <div><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80" alt="Entrenamiento con pesas"></div>
+    <div><img src="https://images.unsplash.com/photo-1554344728-77cf90d9ed26?auto=format&fit=crop&w=500&q=80" alt="Entrenamiento funcional"></div>
+    <div><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=500&q=80" alt="Acondicionamiento físico"></div>
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section class="schedule" id="horarios">
+  <div class="section-title">
+    <div class="eyebrow">Disponibilidad</div>
+    <h2>Horarios de entrenamiento</h2>
+  </div>
+  <div class="schedule-grid">
+    <div class="schedule-card">
+      <h3>Horario general</h3>
+      <div class="time">5:00 AM – 3:00 PM</div>
+      <p>Lunes a sábado, sesiones disponibles durante toda la franja de la mañana y el inicio de la tarde.</p>
+    </div>
+    <div class="schedule-card">
+      <h3>Entrenamientos por hora</h3>
+      <div class="time">1:1 Personal</div>
+      <p>Sesiones individuales agendadas por bloques de una hora, según disponibilidad.</p>
+    </div>
+    <div class="schedule-card">
+      <h3>Entrenamientos grupales</h3>
+      <div class="time">Clases en grupo</div>
+      <p>Espacios grupales para entrenar en comunidad, en horarios definidos dentro de la franja diaria.</p>
+    </div>
+  </div>
+  <div class="note">⏰ Se exige puntualidad: por favor llega a tiempo a tu clase para aprovechar toda la sesión.</div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="section-title">
+    <div class="eyebrow">Hablemos</div>
+    <h2>Contáctame y empieza tu cambio</h2>
+  </div>
+  <div class="social-row">
+    <a class="social-card wpp" href="https://wa.me/573002438481" target="_blank">
+      <div class="icon">📲</div>
+      <h3>WhatsApp</h3>
+      <p>+57 300 243 8481</p>
+    </a>
+    <a class="social-card ig" href="https://www.instagram.com/yamiperez2617" target="_blank">
+      <div class="icon">📷</div>
+      <h3>Instagram</h3>
+      <p>@yamiperez2617</p>
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Yamile Pérez Jaramillo — <span>Entrenadora Deportiva</span> · Entrenamiento personalizado y acondicionamiento físico
+</footer>
+
+</body>
+</html>
